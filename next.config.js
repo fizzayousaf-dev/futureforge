@@ -1,1 +1,1 @@
-module.exports={async rewrites(){return[{source:'/',destination:'/landing/index.html'}]}};
+ module.exports={async redirects(){return[{source:'/',destination:'/landing/index.html',permanent:false}]}};
