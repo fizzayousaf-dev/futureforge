@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FutureForge – Raise a capable child</title><meta name="description" content="FutureForge is an AI-guided homeschooling platform that builds a child’s mind, hands and voice with a personalised roadmap from age 1 to 17."><meta name="theme-color" content="#05050A"><meta property="og:title" content="FutureForge"><meta property="og:description" content="Raise a capable child. A personalised age-by-age homeschooling journey.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500&family=Noto+Nastaliq+Urdu&family=Noto+Sans+Arabic&family=Noto+Sans+Devanagari&family=Noto+Sans+Bengali&family=Noto+Sans+SC&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0907;--ink:#F3E9DC;--mut:#B7A995;--am:#F2A650;--line:rgba(243,233,220,.16);--cy:#F2A650;--vi:#E58F4A;--mg:#C96B3B;--card:#17120D}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.02em}
+em{font-style:italic;background:linear-gradient(90deg,var(--cy),var(--vi) 70%,var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}.beat em{filter:drop-shadow(0 2px 18px rgba(0,0,0,.7))}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.btn{display:inline-block;background:var(--am);color:#1a1006;font:700 .95rem "DM Sans";padding:14px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(242,166,80,.35)}
+.btn.o{background:rgba(0,0,0,.25);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(8px)}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px;background:linear-gradient(rgba(11,9,7,.7),transparent)}
+nav b{font:600 1.3rem Fraunces,serif}nav div{display:flex;gap:10px}nav .btn{padding:9px 18px;font-size:.85rem}
+.kick{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--am);margin-bottom:18px}
+/* hero */
+#hero{height:480vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage video,.vbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video{opacity:0}.stage video:first-of-type{opacity:1}
+.stage::after,.vbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(11,9,7,.75)),linear-gradient(transparent 50%,rgba(11,9,7,.65));pointer-events:none}
+.beat{position:absolute;z-index:3;left:6vw;right:6vw;bottom:16vh;max-width:760px;opacity:0;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.beat h1,.beat h2{font-size:clamp(2.4rem,7.5vw,5.6rem);margin-bottom:20px}
+.beat p{font-size:clamp(1rem,2.3vw,1.25rem);max-width:46ch;color:#E6D9C6;margin:0 0 26px}
+.beat .row{display:flex;gap:12px;flex-wrap:wrap}
+.hint{position:absolute;z-index:3;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--mut);letter-spacing:.15em;text-transform:uppercase}
+#spot{position:fixed;inset:0;z-index:25;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,40%),rgba(242,166,80,.08),transparent 70%);mix-blend-mode:screen}
+.grain{position:fixed;inset:0;z-index:26;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* sections */
+.sec{padding:clamp(80px,12vw,160px) 6vw;max-width:1200px;margin:0 auto}
+.sec h2{font-size:clamp(2.1rem,5.5vw,4.2rem);max-width:15ch;margin-bottom:22px}
+.lead{color:var(--mut);max-width:54ch;margin:0 0 44px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.pill div{border:1px solid var(--line);border-radius:22px;padding:28px;}
+.pill h3{font-size:1.6rem;margin-bottom:8px}.pill p{margin:0;color:var(--mut);font-size:.98rem}
+.vbg{position:relative;overflow:hidden;padding:clamp(90px,14vw,190px) 0}
+.vbg video{opacity:.75}.vbg>.in2{position:relative;z-index:2}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:1px solid var(--line)}
+.sk div{padding:26px 22px 26px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(3px)}
+.sk h3{font-size:1.5rem}.sk p{margin:4px 0 0;color:#D9CBB6;font-size:.97rem}
+.tl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 6vw 30px;scrollbar-width:none}
+.tl::-webkit-scrollbar{display:none}
+.tl article{flex:0 0 min(78vw,320px);scroll-snap-align:center;border:1px solid var(--line);border-radius:24px;padding:26px;background:rgba(18,13,8,.62);backdrop-filter:blur(10px)}
+.tl small{color:var(--am);letter-spacing:.15em;text-transform:uppercase;font-size:.72rem}
+.tl h3{font-size:1.5rem;margin:8px 0}.tl p{margin:0;color:#D9CBB6;font-size:.96rem}
+.quote{font:italic 400 clamp(1.8rem,5vw,3.8rem)/1.15 Fraunces,serif;max-width:18ch}
+/* letter */
+#letter{background:radial-gradient(ellipse at 50% 0,#2A1B0E,var(--bg) 70%)}
+.paper{background:#F4EAD7;color:#2A2118;border-radius:6px;padding:clamp(24px,5vw,56px);max-width:760px;margin:0 auto;transform:rotate(-.8deg);box-shadow:0 40px 90px rgba(0,0,0,.6);background-image:repeating-linear-gradient(transparent 0 35px,rgba(120,90,50,.15) 36px)}
+.paper h3{font:500 clamp(1.6rem,4vw,2.3rem) Caveat,cursive;margin-bottom:10px}
+.paper p,.paper label{font:500 clamp(1.15rem,2.6vw,1.45rem)/2.1 Caveat,cursive}
+.paper input,.paper select{font:inherit;color:#7A3B0C;background:transparent;border:0;border-bottom:2px solid #7A3B0C;min-width:120px;max-width:100%;padding:0 6px;border-radius:0}
+.paper .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
+.paper .chips button{font:500 1.05rem Caveat,cursive;padding:4px 14px;border-radius:999px;border:2px solid #7A3B0C;background:transparent;color:#7A3B0C;cursor:pointer}
+.paper .chips button[aria-pressed=true]{background:#7A3B0C;color:#F4EAD7}
+.err{color:#A32;font:500 1.1rem Caveat,cursive;min-height:1.6em}
+#res{max-width:980px;margin:56px auto 0;display:none}
+.idc{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:clamp(20px,4vw,48px);align-items:start}
+.card{perspective:900px}
+.card>div{aspect-ratio:1.58;border-radius:20px;padding:22px;background:linear-gradient(135deg,#F2A650,#B5621F 60%,#5C2E0E);color:#1a1006;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 70px rgba(242,166,80,.25);transition:transform .15s}
+.card small{letter-spacing:.2em;font-size:.7rem;font-weight:700}.card b{font:600 1.8rem Fraunces,serif}.card span{font:700 1rem "DM Sans";letter-spacing:.12em}
+.plan{display:grid;gap:12px}.plan div{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.plan small{color:var(--am);font-weight:700;display:block;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+.plan div.t{background:var(--am);color:#1a1006;border:0}.plan div.t small{color:#1a1006}
+.foot{text-align:center;padding:60px 6vw calc(50px + env(safe-area-inset-bottom,0px));color:var(--mut);font-size:.9rem}
+@media(max-width:760px){.idc{grid-template-columns:1fr}.beat{bottom:18vh}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+
+body{transition:background-color .1s}
+.btn{box-shadow:0 0 0 rgba(0,240,255,0)}.btn:hover{box-shadow:0 0 28px rgba(0,240,255,.55)}
+nav{transition:transform .45s;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(5,5,10,.45);border-bottom:1px solid var(--line)}nav.hide{transform:translateY(-100%)}
+#links{display:flex;gap:26px;list-style:none;margin:0;padding:0}#links a{color:var(--mut);text-decoration:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent;transition:.3s}#links a.on,#links a:hover{color:#fff;border-color:var(--cy)}
+#mb{display:none;background:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;cursor:pointer;position:relative}#mb i{position:absolute;left:11px;right:11px;height:2px;background:#fff;transition:.3s}#mb i:first-child{top:15px}#mb i:last-child{top:22px}
+#mb[aria-expanded=true] i:first-child{top:19px;transform:rotate(45deg)}#mb[aria-expanded=true] i:last-child{top:19px;transform:rotate(-45deg)}
+#ov{position:fixed;inset:0;z-index:28;background:rgba(5,5,10,.96);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 8vw;clip-path:circle(0 at 92% 6%);transition:clip-path .7s;pointer-events:none}#ov.open{clip-path:circle(150% at 92% 6%);pointer-events:auto}
+#ov a{font:italic 400 clamp(2.4rem,11vw,4rem) Fraunces,serif;color:#fff;text-decoration:none;opacity:0;transform:translateY(24px);transition:.5s}#ov.open a{opacity:1;transform:none;transition-delay:calc(var(--i)*.07s + .25s)}
+@media(max-width:900px){#links{display:none}#mb{display:block}nav .btn.o{display:none}}
+#pre{position:fixed;inset:0;z-index:99;background:#05050A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .8s,visibility .8s}#pre.done{opacity:0;visibility:hidden}
+#pre b{font:italic 400 2.2rem Fraunces,serif}#pre span{font:700 .9rem "DM Sans";letter-spacing:.3em;color:var(--cy)}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg));box-shadow:0 0 12px var(--cy)}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:24;pointer-events:none}
+#bird{position:fixed;left:0;top:0;z-index:24;pointer-events:none;will-change:transform}
+.w{transform-origin:36px 30px;animation:fl var(--fs,1s) ease-in-out infinite alternate}.w2{transform-origin:44px 30px;animation-name:fl2}
+@keyframes fl{to{transform:rotate(-30deg) scaleY(.7)}}@keyframes fl2{to{transform:rotate(26deg) scaleY(.7)}}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--cy);border-radius:50%;z-index:60;pointer-events:none;box-shadow:0 0 16px var(--cy),inset 0 0 10px rgba(0,240,255,.4);transition:width .25s,height .25s,margin .25s}
+#cur.big{width:58px;height:58px;margin:-29px 0 0 -29px}@media(pointer:coarse){#cur{display:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cd{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:#fff;transition:border-color .3s,box-shadow .3s,transform .2s;transform-style:preserve-3d}
+.cd:hover{border-color:var(--cy);box-shadow:0 0 36px rgba(0,240,255,.35)}.cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}.cd:hover img{transform:scale(1.07)}
+.cd::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(5,5,10,.92))}.cd div{position:absolute;z-index:2;left:22px;right:70px;bottom:22px}
+.cd h3{font-size:1.7rem}.cd p{margin:4px 0 0;font-size:.92rem;color:#D8D2E6}.cd i{position:absolute;z-index:2;right:20px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--cy);display:grid;place-items:center;font-style:normal;color:var(--cy);transition:.3s}.cd:hover i{background:var(--cy);color:#05050A}
+#skills{height:640vh;position:relative}.st2{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.st2>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2}
+.s{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 12vw 0 6vw;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s;pointer-events:none}.s.on{opacity:1;transform:none;pointer-events:auto}
+.num{font:italic 400 clamp(5rem,17vw,12rem)/.95 Fraunces,serif;color:transparent;-webkit-text-stroke:1.5px var(--c);filter:drop-shadow(0 0 14px var(--c))}
+.s h2{font-size:clamp(2.2rem,6vw,4.6rem);color:#fff;margin:6px 0 14px}.s p{color:#CFCFE6;max-width:44ch;margin:0 0 18px}
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}.tg span{border:1px solid var(--c);color:var(--c);border-radius:999px;padding:4px 14px;font-size:.8rem}
+.nb{align-self:flex-start;background:transparent;color:var(--c);border:1.5px solid var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}.nb:hover{background:var(--c);color:#05050A}
+.ring{position:absolute;right:8vw;top:50%;width:min(34vw,380px);aspect-ratio:1;margin-top:calc(min(34vw,380px)/-2);border-radius:50%;border:2px dashed var(--c);opacity:.5;animation:sp 28s linear infinite;box-shadow:0 0 60px color-mix(in srgb,var(--c) 35%,transparent),inset 0 0 60px color-mix(in srgb,var(--c) 25%,transparent)}
+@keyframes sp{to{transform:rotate(360deg)}}@media(max-width:700px){.ring{opacity:.22;right:-10vw;width:70vw;margin-top:-35vw}}
+.prog{position:absolute;right:3.5vw;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 .85rem "DM Sans"}
+.prog i{width:2px;height:120px;background:var(--line);position:relative;overflow:hidden}.prog u{position:absolute;inset:0;background:var(--cy);box-shadow:0 0 10px var(--cy);transform-origin:top;transform:scaleY(0)}
+#journey{position:relative;overflow:hidden}.jbg{position:absolute;inset:0}.jbg video{width:100%;height:100%;object-fit:cover;opacity:.18}
+.tlw{position:relative;max-width:920px;margin:50px auto 0}.line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line)}
+.line i{position:absolute;inset:0;background:linear-gradient(var(--cy),var(--vi),var(--mg));transform-origin:top;transform:scaleY(var(--g,0));box-shadow:0 0 14px var(--cy)}
+.ti{position:relative;width:50%;padding:0 44px 52px 0;text-align:right;opacity:.25;transition:opacity .6s}.ti.on{opacity:1}.ti:nth-child(even){margin-left:50%;padding:0 0 52px 44px;text-align:left}
+.ti::after{content:"";position:absolute;top:8px;right:-7px;width:14px;height:14px;border-radius:50%;background:#2A1630;border:2px solid var(--cy)}.ti.on::after{background:var(--cy);box-shadow:0 0 16px var(--cy),0 0 34px var(--cy)}.ti:nth-child(even)::after{right:auto;left:-7px}
+.ti small{color:var(--cy);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:700}.ti h3{font-size:1.7rem;margin:6px 0}.ti p{margin:0;color:#D8D2E6;font-size:.98rem}
+@media(max-width:700px){.line{left:7px}.ti,.ti:nth-child(even){width:100%;margin:0;padding:0 0 40px 40px;text-align:left}.ti::after,.ti:nth-child(even)::after{left:0;right:auto}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;text-align:center}.stats b{display:block;font:italic 400 clamp(3.4rem,9vw,6rem)/1 Fraunces,serif;background:linear-gradient(var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}.stats span{color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.big{font:italic 400 clamp(2.4rem,7vw,5.5rem)/1.05 Fraunces,serif;max-width:14ch;margin:0 auto 28px}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;max-width:1100px;margin:70px auto 0;text-align:left;border-top:1px solid var(--line);padding-top:30px}.fgrid a{display:block;color:var(--mut);text-decoration:none;padding:3px 0}.fgrid a:hover{color:var(--cy)}
+#top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid var(--cy);background:rgba(5,5,10,.7);color:var(--cy);cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 0 18px rgba(0,240,255,.3)}#top.on{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){#bird,#trail,.ring{display:none}}
+
+.btn:hover,.nb,.cd:hover,.ring,#cur,#top,#bar,.line i,.ti.on::after,.prog u,.s h2,.num{box-shadow:none!important;text-shadow:none!important}
+.num{filter:none!important}.ring{box-shadow:none!important;opacity:.35}.line i,#bar,.prog u{box-shadow:none}
+.ti.on::after{box-shadow:none}.cd:hover{box-shadow:0 18px 50px rgba(0,0,0,.5)!important}
+#trail{display:none}#bird svg{filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+
+.sim{position:absolute;right:9vw;top:50%;transform:translateY(-50%);width:min(30vw,400px);aspect-ratio:4/5;object-fit:cover;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.55);border:1px solid var(--line)}
+.s:has(.sim) .ring{display:none}.s:has(.sim){padding-right:46vw}
+@media(max-width:700px){.sim{opacity:.28;right:-8vw;width:62vw}.s:has(.sim){padding-right:12vw}}
+.trk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;margin-top:40px}
+.trk ul{list-style:none;margin:0;padding:0}.trk li button{all:unset;cursor:pointer;display:block;width:100%;padding:12px 0;font:italic 400 clamp(1.9rem,5vw,3.4rem)/1.1 Fraunces,serif;color:rgba(243,233,220,.3);border-bottom:1px solid var(--line);transition:.4s}
+.trk li button:hover{color:#fff}.trk li button[aria-pressed=true]{color:var(--am);padding-left:18px}
+.tp{border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px);background:rgba(23,18,13,.7);backdrop-filter:blur(8px);min-height:340px}
+.tp h3{font-size:2rem;margin-bottom:8px}.tp p{color:var(--mut);margin:0 0 22px}.br{margin-bottom:14px}.br span{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.br i{display:block;height:5px;border-radius:5px;background:var(--line);overflow:hidden}.br u{display:block;height:100%;background:var(--am);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.pj{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.95rem}.pj b{color:var(--am);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;display:block}
+@media(max-width:760px){.trk{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}.faq summary{cursor:pointer;list-style:none;font:400 1.35rem Fraunces,serif;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--am);font-size:1.6rem;line-height:1;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}.faq p{color:var(--mut);max-width:60ch;margin:12px 0 0}
+
+#lang{background:rgba(5,5,10,.55);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font:inherit;font-size:.85rem;cursor:pointer;max-width:120px}#lang option{background:#17120D;color:#F3E9DC}
+nav>div{align-items:center}@media(max-width:560px){nav .btn:not(.o){display:none}}
+html[lang=ur] *,html[lang=pa] *{font-family:"Noto Nastaliq Urdu",serif!important}html[lang=ar] *,html[lang=fa] *{font-family:"Noto Sans Arabic",sans-serif!important}
+html[lang=hi] *{font-family:"Noto Sans Devanagari",sans-serif!important}html[lang=bn] *{font-family:"Noto Sans Bengali",sans-serif!important}html[lang=zh] *{font-family:"Noto Sans SC",sans-serif!important}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=pa] h1,html[lang=pa] h2,html[lang=pa] h3,html[lang=ur] .quote,html[lang=pa] .quote,html[lang=ur] .big,html[lang=pa] .big{line-height:1.6!important}
+html:not([lang=en]) .kick{letter-spacing:0}html[dir=rtl] em{font-style:normal}
+html[dir=rtl] .beat{text-align:right}html[dir=rtl] .s{padding:0 6vw 0 12vw}html[dir=rtl] .s:has(.sim){padding:0 6vw 0 52vw}html[dir=rtl] .sim{right:auto;left:6vw}html[dir=rtl] .ring{right:auto;left:8vw}html[dir=rtl] .prog{right:auto;left:3.5vw}html[dir=rtl] .tp,html[dir=rtl] .faq{text-align:right}
+.sim{width:min(42vw,640px);aspect-ratio:16/10;right:6vw;opacity:1}.s:has(.sim){padding-right:52vw}
+@media(max-width:800px){.s:has(.sim),html[dir=rtl] .s:has(.sim){padding:70px 6vw 0;justify-content:flex-start}.sim,html[dir=rtl] .sim{position:relative;transform:none;top:auto;right:auto;left:auto;width:100%;margin:10px 0 16px;order:-1}.num{display:none}.s h2{font-size:2rem;margin:0 0 8px}.s p{font-size:.95rem;margin-bottom:12px}.tg{margin-bottom:16px}.prog{display:none}}
+:focus-visible{outline:2px solid var(--am);outline-offset:3px}
+
+[hidden]{display:none!important}
+#gbtn{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:31;background:var(--am);color:#1a1006;border:0;border-radius:999px;padding:12px 20px;font:700 .9rem "DM Sans",sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#gp{position:fixed;left:20px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:32;width:min(380px,calc(100vw - 40px));height:min(480px,70vh);display:flex;flex-direction:column;background:rgba(18,13,8,.96);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);overflow:hidden}
+#gp header{padding:14px 18px;border-bottom:1px solid var(--line);font:600 1.05rem Fraunces,serif}#gp header small{display:block;font:400 .72rem "DM Sans";color:var(--mut)}
+#gm{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.m{max-width:88%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.5;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--am);color:#1a1006}.m.a{align-self:flex-start;background:rgba(255,255,255,.08)}
+#gf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#gi{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:10px 14px;font:inherit;font-size:.92rem;min-width:0}#gf button{border:0;border-radius:999px;background:var(--am);color:#1a1006;font-weight:700;padding:0 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="spot"></div><div class="grain"></div>
+<div id="pre"><b>FutureForge</b><span><i id="pc" style="font-style:normal">0</i>%</span></div><div id="bar"></div><div id="cur"></div>
+<svg id="trail" aria-hidden="true"><defs><linearGradient id="tg"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="2.5"/></filter></defs><polyline id="tp" fill="none" stroke="url(#tg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#gl)"/></svg>
+<div id="bird" aria-hidden="true"><svg viewBox="0 0 110 76" width="104">
+<path fill="#BDB5A8" transform="translate(5 -3)"><animate id="fw" attributeName="d" dur="1s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="M52 38C48 20 36 8 20 2C28 16 34 26 38 34C44 38 50 40 52 38Z;M52 38C46 32 32 26 8 28C24 34 34 38 40 42C46 44 50 42 52 38Z;M52 38C48 46 38 58 24 70C34 62 42 56 46 52C50 50 52 46 52 38Z;M52 38C46 32 32 26 8 28C24 34 34 38 40 42C46 44 50 42 52 38Z;M52 38C48 20 36 8 20 2C28 16 34 26 38 34C44 38 50 40 52 38Z"/></path>
+<path fill="#F6F1E8" d="M30 44C34 34 54 30 70 34C80 36 88 33 96 30C93 39 86 45 72 49C58 55 36 53 30 44Z"/>
+<path fill="#E7E0D3" d="M32 44L6 39L9 47L14 53L32 49Z"/>
+<circle cx="90" cy="31" r="6.5" fill="#F6F1E8"/><circle cx="92" cy="30" r="1.2" fill="#2A211A"/><path fill="#D9904A" d="M96 30L104 32L96 34Z"/>
+<path fill="#FFFFFF" stroke="rgba(60,45,30,.25)" stroke-width=".8"><animate attributeName="d" dur="1s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="M52 38C48 20 36 8 20 2C28 16 34 26 38 34C44 38 50 40 52 38Z;M52 38C46 32 32 26 8 28C24 34 34 38 40 42C46 44 50 42 52 38Z;M52 38C48 46 38 58 24 70C34 62 42 56 46 52C50 50 52 46 52 38Z;M52 38C46 32 32 26 8 28C24 34 34 38 40 42C46 44 50 42 52 38Z;M52 38C48 20 36 8 20 2C28 16 34 26 38 34C44 38 50 40 52 38Z"/></path></svg></div>
+<nav id="nav"><b>FutureForge</b><ul id="links"><li><a href="#hero" data-t="0">Home</a></li><li><a href="#why" data-t="1">Why us</a></li><li><a href="#skills" data-t="2">Skills</a></li><li><a href="#journey" data-t="3">Journey</a></li><li><a href="#letter" data-t="4">Begin</a></li></ul><div><select id="lang" aria-label="Language"></select><button class="btn o" id="snd" aria-pressed="false">Sound on</button><a class="btn" href="#letter" data-t="5">Let’s Talk</a><button id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></nav>
+<div id="ov"><a style="--i:0" href="#hero" data-t="0">Home</a><a style="--i:1" href="#why" data-t="1">Why us</a><a style="--i:2" href="#skills" data-t="2">Skills</a><a style="--i:3" href="#journey" data-t="3">Journey</a><a style="--i:4" href="#letter" data-t="4">Begin</a></div><button id="gbtn" hidden>Ask the guide</button><div id="gp" hidden role="dialog" aria-label="FutureForge Guide"><header>FutureForge Guide<small>AI assistant for parents. Not a substitute for professional advice.</small></header><div id="gm"><div class="m a">Hello! Ask me about activities, routines or how to plan your child’s week.</div></div><form id="gf"><input id="gi" placeholder="Ask a question…" autocomplete="off" aria-label="Your question"><button>Send</button></form></div><button id="top" aria-label="Back to top">↑</button>
+
+<div id="hero" data-bg="#05050A"><div class="stage" id="stage">
+ <video muted loop playsinline preload="auto" src="videos/sunrise.mp4"></video>
+ <video muted loop playsinline preload="auto" src="videos/window.mp4"></video>
+ <video muted loop playsinline preload="auto" src="videos/seed.mp4"></video>
+ <div class="beat"><div class="kick">FutureForge</div><h1 data-t="8">Every great life begins <em>before dawn.</em></h1></div>
+ <div class="beat"><h2 data-t="9">Children were made to <em>play,</em> wonder and grow.</h2><p>Not just to sit through lessons and wait for a grade.</p></div>
+ <div class="beat"><h2 data-t="10">Raise a <em>capable</em> child.</h2><p>An AI-guided homeschooling journey for the mind, the hands and the voice.</p><div class="row"><a class="btn" href="#letter" data-t="11">Begin their journey</a><a class="btn o" href="#why" data-t="12">Our story</a></div></div>
+ <div class="hint" id="hint">Scroll</div>
+</div></div>
+
+<section id="why" data-bg="#1A110B"><div class="sec"><div class="kick rv" data-t="13">Why FutureForge</div><h2 class="rv" data-t="14">Education should prepare a child for <em>life,</em> not just exams.</h2>
+<p class="lead rv">Busy parents, endless screens and a system that measures only marks. We build the missing half: practical skills, a confident voice and an understanding of the world.</p>
+<div class="cards rv"><a class="cd" href="#letter"><img src="img/sunrise.jpg" alt="" loading="lazy"><div><h3 data-t="15">Vision</h3><p>A ten-year path, not random lessons.</p></div><i>→</i></a><a class="cd" href="#letter"><img src="img/skills.jpg" alt="" loading="lazy"><div><h3 data-t="16">Practical</h3><p>Cooking, gardening and real tools, offline.</p></div><i>→</i></a><a class="cd" href="#letter"><img src="img/debate.jpg" alt="" loading="lazy"><div><h3 data-t="17">Voice</h3><p>Debate and table talk that builds confidence.</p></div><i>→</i></a><a class="cd" href="#letter"><img src="img/seed.jpg" alt="" loading="lazy"><div><h3 data-t="18">Growth</h3><p>A roadmap that adapts to each child.</p></div><i>→</i></a></div></div></section>
+<section id="skills" data-bg="#0A1024"><div class="st2"><video muted loop playsinline preload="metadata" data-lazy src="videos/skills.mp4"></video><div id="sks"></div><div class="prog"><b id="pn2">01</b><i><u id="pf"></u></i><span style="color:var(--mut)">06</span></div></div></section>
+<section id="journey" data-bg="#2A1630"><div class="jbg"><video muted loop playsinline preload="metadata" data-lazy src="videos/path.mp4"></video></div><div class="sec" style="position:relative"><div class="kick rv">The journey</div><h2 class="rv" data-t="25">From first steps to young adult, <em>year by year.</em></h2><p class="lead rv" style="margin:0">Scroll to follow the path from age 1 to 17.</p><div class="tlw" id="tw"><div class="line"><i></i></div></div></div></section>
+<section data-bg="#2A1630"><div class="sec" style="padding-top:20px"><div class="stats"><div><b data-n="17">0</b><span>Year roadmap</span></div><div><b data-n="6">0</b><span>Core life skills</span></div><div><b data-n="7">0</b><span>Interest tracks</span></div></div></div></section>
+<section id="tracks" data-bg="#1A110B"><div class="sec"><div class="kick rv">Interest tracks</div><h2 class="rv" data-t="26">Find what they’re <em>drawn</em> to.</h2><p class="lead rv" style="margin:0">Every child follows the core skills, then a track that fits who they are. Tap a track.</p>
+<div class="trk rv"><ul id="tl2"></ul><div class="tp" id="tpn" aria-live="polite"></div></div></div></section>
+<section data-bg="#1A110B"><div class="sec faq" style="padding-top:20px"><div class="kick rv">Questions</div><h2 class="rv" data-t="27">Good to <em>know.</em></h2>
+<details><summary>Which ages does FutureForge cover?</summary><p>FutureForge covers ages 1 to 17, one year at a time. For children under 8, activities are parent-led and play-based.</p></details>
+<details><summary>Do children spend all day on screens?</summary><p>No. Most activities are offline: cooking, gardening, building and talking. The platform guides, suggests and records progress.</p></details>
+<details><summary>Can my child’s interests change?</summary><p>Yes. The roadmap adapts as interests and progress change, while the core skills stay.</p></details>
+<details><summary>Is my child’s data private?</summary><p>FutureForge is designed so that a child’s profile is visible only to the parent who created it, and only the minimum data is collected.</p></details>
+<details><summary>Does it replace school?</summary><p>It is a structured homeschooling and life-skills plan. Parents remain responsible for any legal requirements in their region.</p></details></div></section>
+<section class="vbg" data-bg="#05050A" style="padding:clamp(120px,20vw,260px) 0"><video muted loop playsinline preload="metadata" data-lazy src="videos/debate.mp4"></video>
+ <div class="in2 sec" style="padding-top:0;padding-bottom:0"><div class="kick rv">Voice</div><div class="quote rv" data-t="28">Not only what to think. <em>How to say it.</em></div></div></section>
+
+<section class="sec" id="letter" data-bg="#05050A" style="max-width:none;padding-left:4vw;padding-right:4vw">
+ <div style="text-align:center;margin-bottom:50px"><div class="kick rv">Begin</div><h2 class="rv" data-t="29" style="margin:0 auto 14px;max-width:14ch">Write the first <em>letter.</em></h2><p class="lead rv" style="margin:0 auto">Tell us about your child. We will create their profile and a first roadmap.</p></div>
+ <form class="paper rv" id="f" novalidate><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px">
+  <h3 data-t="30">Dear FutureForge,</h3>
+  <p>My name is <input id="pn" placeholder="your name" autocomplete="name"> and I am writing about my child, <input id="cn" placeholder="child’s name">. They are <select id="ca"></select> years old, and they love…</p>
+  <div class="chips" id="ints"></div>
+  <p>Please help me raise them to be capable, curious and confident.</p>
+  <p style="text-align:right">With hope, <i id="sig">a parent</i></p>
+  <div class="err" id="err" role="alert"></div>
+  <div style="text-align:center"><button class="btn" type="submit" style="background:#7A3B0C;color:#F4EAD7" data-t="31">Create profile</button></div>
+ </form>
+ <div id="res"><div class="idc">
+  <div class="card"><div id="card"><div><small>FUTUREFORGE · CHILD ID</small></div><div><b id="rn"></b><br><small id="ra"></small></div><span id="rid"></span></div></div>
+  <div><h3 style="font-size:2rem;margin-bottom:6px" id="rt"></h3><p class="lead" style="margin-bottom:18px" id="rs"></p><a class="btn" id="jl" href="#" hidden style="margin-bottom:18px">Open your journey →</a><div class="plan" id="plan"></div><p id="nt" style="color:var(--mut);font-size:.85rem;margin-top:14px">Sample roadmap from preview rules. The AI engine will personalise this from the full assessment and progress.</p></div>
+ </div></div>
+</section>
+<footer class="foot" data-bg="#05050A"><div class="big" data-t="32">Shall we raise <em>something</em> great?</div><a class="btn" href="#letter" data-t="33">Start their journey</a>
+<div class="fgrid"><div><b style="font-family:Fraunces,serif;font-size:1.3rem;color:#fff">FutureForge</b><br>AI-guided homeschooling.</div><div><a href="#why" data-t="1">Why us</a><a href="#skills" data-t="2">Skills</a><a href="#journey" data-t="3">Journey</a></div><div><a href="#letter">Create a profile</a><a href="#hero">Back to top</a></div><div style="max-width:260px">Child data stays private to the parent who registers it.</div></div></footer>
+
+<script>window.FF_APP=true</script><script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+/* hero */
+const hero=$('#hero'),vids=$$('#stage video'),beats=$$('.beat');
+const win=(p,a,b,c,d)=>cl(Math.min((p-a)/(b-a),(d-p)/(d-c)));
+function draw(){
+ const r=hero.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
+ vids[0].style.opacity=cl((.42-p)/.1);
+ vids[1].style.opacity=win(p,.32,.42,.58,.68);
+ vids[2].style.opacity=cl((p-.58)/.1);
+ const b=[cl(Math.min((p-.02)/.06,(.3-p)/.06)),win(p,.34,.4,.54,.6),cl((p-.66)/.06)];
+ if(p<.06)b[0]=1;
+ beats.forEach((e,i)=>{e.style.opacity=b[i];e.style.transform='translateY('+(1-b[i])*24+'px)';e.style.pointerEvents=b[i]>.5?'auto':'none'});
+ $('#hint').style.opacity=1-cl(p/.04);
+}
+addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});addEventListener('resize',draw);draw();
+vids.forEach(v=>v.play().catch(()=>{}));
+/* lazy videos play only when visible */
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'200px'});
+$$('video[data-lazy]').forEach(v=>vo.observe(v));
+/* reveal */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(e=>ro.observe(e));
+/* cursor light + card tilt */
+addEventListener('pointermove',e=>{const s=$('#spot').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
+$('.card').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;$('#card').style.transform='rotateY('+x*22+'deg) rotateX('+-y*22+'deg)'});
+$('.card').addEventListener('pointerleave',()=>$('#card').style.transform='');
+/* journey */
+const Y=[['Age 1','First senses and sounds','Textures, songs and games with a parent, plus safe first tastes of real food.'],['Age 2','Little helpers','Washing fruit, sorting spoons and watering a plant, all with a parent.'],['Age 3','Why and what?','Simple questions, picture books and play kitchens that grow into real tasks.'],['Age 4','Hands in the soil','Planting seeds, counting steps and telling short stories.'],['Age 5','Kitchen apprentices','Stirring, pouring and setting the table, with an adult nearby.'],['Age 6','Reading and rhythm','Early reading, daily routines and caring for a plant or pet.'],['Age 7','Curious explorers','Maps, simple experiments and first show-and-tell talks.'],['Age 8','Curiosity and kitchen basics','Wash, peel, mix. Ask why things work.'],['Age 9','The first garden bed','Sow seeds, water daily, keep a diary.'],['Age 10','Telling stories out loud','Short talks: one idea, clearly said.'],['Age 11','Money in hand','Budgets, saving goals and fair swaps.'],['Age 12','How things work','Safe tools, simple machines, repairs.'],['Age 13','Debate begins','Argue a side, then the other side.'],['Age 14','How the world is run','Governments, economies and the news.'],['Age 15','Own a small project','Plan, budget and deliver something real.'],['Age 16','Lead a discussion','Chair a 15-minute table talk.'],['Age 17','Run a week alone','Meals, money and schedule, end to end.']];
+$('#tw').insertAdjacentHTML('beforeend',Y.map((y,i)=>'<div class="ti"><small>'+y[0]+'</small><h3>'+y[1]+'</h3><p>'+y[2]+'</p></div>').join(''));
+/* letter */
+const T={Mechanical:'Take apart a fan, then rebuild it.',Technology:'Build a small web page about your garden.',Research:'Design a fair test: does music change plant growth?',Agriculture:'Map your soil and pick crops for the season.',Creative:'Make a stop-motion film of a seed sprouting.',Entrepreneurship:'Sell herbs to neighbours and track the profit.',Cooking:'Create a family recipe book with photos.',Art:'Paint the view from your window each week.'};
+const TG={Mechanical:'Build a tower and a ramp from blocks and watch what rolls.',Technology:'Press the buttons on a toy together and talk about what happens.',Research:'Float and sink different objects in a tub of water, with an adult.',Agriculture:'Water the garden together and spot one insect.',Creative:'Finger-paint or sing a song and make up new words.',Entrepreneurship:'Play shop with toy money and swap pretend items.',Cooking:'Help wash vegetables and name the colours.',Art:'Paint with fingers and name each colour.'};
+const C={y:[['Cooking','Wash soft fruit together and name each colour.'],['Gardening','Touch soil and water a plant together.'],['Communication','Sing songs and name objects around the house.'],['World affairs','Look at pictures of animals from different countries.']],z:[['Cooking','Stir, pour and set the table with an adult.'],['Gardening','Plant a bean seed and draw it each day.'],['Communication','Tell a two-sentence story about your day.'],['World affairs','Find where family members live on a map.']],a:[['Cooking','Make a fruit chaat with a grown-up and name each ingredient.'],['Gardening','Sow mint and log its growth for 14 days.'],['Communication','Give a two-minute talk on your favourite thing.'],['World affairs','Find three countries on the map and what they grow.']],b:[['Cooking','Plan and cook a family dinner within a budget.'],['Gardening','Build a compost bin and track what goes in.'],['Communication','Debate: should homework be optional?'],['World affairs','Explain how a law is made, over dinner.']],c:[['Cooking','Run the family’s weekly meal plan.'],['Gardening','Plan a kitchen garden: yield against cost.'],['Communication','Lead a 15-minute table talk on inflation.'],['World affairs','Compare two political systems in one page.']]};
+const ca=$('#ca'),ints=$('#ints');let pick=new Set();
+for(let a=1;a<=17;a++)ca.add(new Option(a,a));
+Object.keys(T).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('aria-pressed','false');b.onclick=()=>{pick.has(k)?pick.delete(k):pick.add(k);b.setAttribute('aria-pressed',pick.has(k))};ints.appendChild(b)});
+$('#pn').oninput=e=>$('#sig').textContent=e.target.value||'a parent';
+$('#f').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),p=$('#pn').value.trim(),a=+ca.value;
+ if($('#f').website.value)return;if(!p||!n){$('#err').textContent='Please add your name and your child’s name.';return}
+ if(!pick.size){$('#err').textContent='Pick at least one thing they love.';return}
+ $('#err').textContent='';const id='FF-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+String(a).padStart(2,'0');
+ $('#rn').textContent=n;$('#ra').textContent='AGE '+a;$('#rid').textContent=id;
+ $('#rt').textContent=n+'’s first roadmap';$('#rs').textContent='Year 1 starts with the essentials, then adds '+[...pick].join(' and ')+'.';
+ const s=C[a<4?'y':a<8?'z':a<11?'a':a<14?'b':'c'];
+ $('#plan').innerHTML=s.map(x=>'<div><small>'+x[0]+'</small>'+x[1]+'</div>').join('')+[...pick].map(k=>'<div class="t"><small>'+k+' track</small>'+(a<8?TG[k]:T[k])+'</div>').join('');
+ const r=$('#res');r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'start'});if(window.FF_APP){const l=$('#jl');l.hidden=false;l.href='/journey?name='+encodeURIComponent(n)+'&age='+a+'&ints='+encodeURIComponent([...pick].slice(0,3).join(','))}aiPlan(n,a,[...pick])};
+
+/* v2: scenes, bird, nav */
+const lp=(a,b,t)=>a+(b-a)*t,hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mx=(a,b,t)=>'rgb('+hx(a).map((v,i)=>Math.round(lp(v,hx(b)[i],t))).join()+')';
+const RM2=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{let n=0;const pc=$('#pc'),iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));pc.textContent=n;if(n>=100){clearInterval(iv);setTimeout(()=>$('#pre').classList.add('done'),250)}},70)}
+const SLUG=['cooking','gardening','world','politics','communication','living'],IMG={cooking:'img/skills/cooking.jpg',gardening:'img/skills/gardening.jpg',world:'img/skills/world.jpg',politics:'img/skills/politics.jpg',communication:'img/skills/communication.jpg',living:'img/skills/living.jpg'};
+const LG={"en": "English", "ur": "اردو", "hi": "हिन्दी", "ar": "العربية", "bn": "বাংলা", "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português", "ru": "Русский", "tr": "Türkçe", "zh": "中文", "id": "Bahasa Indonesia", "fa": "فارسی", "pa": "پنجابی"},RT=['ur','ar','fa','pa'],TR2={"en": ["Home", "Why us", "Skills", "Journey", "Begin", "Let’s Talk", "Sound on", "Sound off", "Every great life begins <em>before dawn.</em>", "Children were made to <em>play,</em> wonder and grow.", "Raise a <em>capable</em> child.", "Begin their journey", "Our story", "Why FutureForge", "Education should prepare a child for <em>life,</em> not just exams.", "Vision", "Practical", "Voice", "Growth", "Cooking", "Gardening", "World affairs", "Politics", "Communication", "Independent living", "From first steps to young adult, <em>year by year.</em>", "Find what they’re <em>drawn</em> to.", "Good to <em>know.</em>", "Not only what to think. <em>How to say it.</em>", "Write the first <em>letter.</em>", "Dear FutureForge,", "Create profile", "Shall we raise <em>something</em> great?", "Start their journey"], "ur": ["ہوم", "ہم کیوں", "ہنر", "سفر", "شروع کریں", "بات کریں", "آواز چلائیں", "آواز بند", "ہر عظیم زندگی <em>فجر سے پہلے</em> شروع ہوتی ہے۔", "بچے <em>کھیلنے،</em> حیران ہونے اور بڑھنے کے لیے بنے ہیں۔", "ایک <em>باصلاحیت</em> بچہ پروان چڑھائیں۔", "ان کا سفر شروع کریں", "ہماری کہانی", "فیوچر فورج کیوں", "تعلیم بچے کو صرف امتحانوں کے لیے نہیں، <em>زندگی</em> کے لیے تیار کرے۔", "وژن", "عملی", "آواز", "نشوونما", "کھانا پکانا", "باغبانی", "عالمی امور", "سیاست", "گفتگو", "خود مختار زندگی", "پہلے قدم سے جوانی تک، <em>سال بہ سال۔</em>", "جانیں وہ کس طرف <em>مائل</em> ہیں۔", "جاننے کی <em>باتیں۔</em>", "صرف کیا سوچنا نہیں۔ <em>کیسے کہنا ہے۔</em>", "پہلا <em>خط</em> لکھیں۔", "محترم فیوچر فورج،", "پروفائل بنائیں", "کیا ہم کچھ <em>شاندار</em> تیار کریں؟", "ان کا سفر شروع کریں"], "hi": ["होम", "हम क्यों", "कौशल", "सफ़र", "शुरू करें", "बात करें", "ध्वनि चालू", "ध्वनि बंद", "हर महान जीवन <em>भोर से पहले</em> शुरू होता है।", "बच्चे <em>खेलने,</em> जिज्ञासु बनने और बढ़ने के लिए बने हैं।", "एक <em>सक्षम</em> बच्चा तैयार करें।", "उनकी यात्रा शुरू करें", "हमारी कहानी", "फ्यूचरफोर्ज क्यों", "शिक्षा बच्चे को सिर्फ़ परीक्षा के लिए नहीं, <em>जीवन</em> के लिए तैयार करे।", "दृष्टि", "व्यावहारिक", "आवाज़", "विकास", "खाना पकाना", "बागवानी", "विश्व मामले", "राजनीति", "संवाद", "आत्मनिर्भर जीवन", "पहले कदम से युवा होने तक, <em>साल दर साल।</em>", "जानें वे किस ओर <em>खिंचते</em> हैं।", "जानने <em>योग्य।</em>", "सिर्फ़ क्या सोचना नहीं। <em>कैसे कहना है।</em>", "पहला <em>पत्र</em> लिखें।", "प्रिय फ्यूचरफोर्ज,", "प्रोफ़ाइल बनाएँ", "क्या हम कुछ <em>शानदार</em> गढ़ें?", "उनकी यात्रा शुरू करें"], "ar": ["الرئيسية", "لماذا نحن", "المهارات", "الرحلة", "ابدأ", "تواصل معنا", "تشغيل الصوت", "إيقاف الصوت", "كل حياة عظيمة تبدأ <em>قبل الفجر.</em>", "خُلق الأطفال <em>ليلعبوا</em> ويتساءلوا ويكبروا.", "ربِّ طفلاً <em>كفؤاً.</em>", "ابدأ رحلته", "قصتنا", "لماذا فيوتشر فورج", "يجب أن يُعدّ التعليم الطفل <em>للحياة،</em> لا للامتحانات فقط.", "الرؤية", "العملي", "الصوت", "النمو", "الطبخ", "البستنة", "الشؤون العالمية", "السياسة", "التواصل", "الحياة المستقلة", "من الخطوة الأولى إلى الشباب، <em>عاماً بعد عام.</em>", "اكتشف ما <em>يجذبهم.</em>", "من <em>المفيد</em> معرفته.", "ليس فقط ماذا نفكر. <em>بل كيف نعبّر.</em>", "اكتب أول <em>رسالة.</em>", "عزيزي فيوتشر فورج،", "أنشئ الملف", "هل نصنع <em>شيئاً</em> عظيماً؟", "ابدأ رحلته"], "bn": ["হোম", "কেন আমরা", "দক্ষতা", "যাত্রা", "শুরু করুন", "কথা বলুন", "শব্দ চালু", "শব্দ বন্ধ", "প্রতিটি মহৎ জীবন শুরু হয় <em>ভোরের আগে।</em>", "শিশুরা জন্মেছে <em>খেলতে,</em> বিস্মিত হতে আর বড় হতে।", "একটি <em>সক্ষম</em> শিশু গড়ে তুলুন।", "তাদের যাত্রা শুরু করুন", "আমাদের গল্প", "কেন ফিউচারফোর্জ", "শিক্ষা শিশুকে শুধু পরীক্ষার জন্য নয়, <em>জীবনের</em> জন্য প্রস্তুত করুক।", "দৃষ্টিভঙ্গি", "ব্যবহারিক", "কণ্ঠস্বর", "বিকাশ", "রান্না", "বাগান করা", "বিশ্ব বিষয়", "রাজনীতি", "যোগাযোগ", "স্বাবলম্বী জীবন", "প্রথম পদক্ষেপ থেকে তরুণ বয়স, <em>বছরে বছরে।</em>", "জানুন তারা কীসে <em>আকৃষ্ট।</em>", "জানার <em>মতো।</em>", "শুধু কী ভাবতে হবে নয়। <em>কীভাবে বলতে হবে।</em>", "প্রথম <em>চিঠি</em> লিখুন।", "প্রিয় ফিউচারফোর্জ,", "প্রোফাইল তৈরি করুন", "চলুন কিছু <em>দারুণ</em> গড়ি?", "তাদের যাত্রা শুরু করুন"], "es": ["Inicio", "Por qué", "Habilidades", "Camino", "Empezar", "Hablemos", "Sonido activado", "Sonido desactivado", "Toda gran vida empieza <em>antes del amanecer.</em>", "Los niños nacieron para <em>jugar,</em> asombrarse y crecer.", "Cría a un niño <em>capaz.</em>", "Empieza su camino", "Nuestra historia", "Por qué FutureForge", "La educación debe preparar a un niño para la <em>vida,</em> no solo para los exámenes.", "Visión", "Práctica", "Voz", "Crecimiento", "Cocina", "Jardinería", "Asuntos mundiales", "Política", "Comunicación", "Vida independiente", "De los primeros pasos a la juventud, <em>año a año.</em>", "Descubre qué les <em>atrae.</em>", "Bueno <em>saberlo.</em>", "No solo qué pensar. <em>Cómo decirlo.</em>", "Escribe la primera <em>carta.</em>", "Querido FutureForge:", "Crear perfil", "¿Criamos algo <em>grande</em> juntos?", "Empieza su camino"], "fr": ["Accueil", "Pourquoi nous", "Compétences", "Parcours", "Commencer", "Parlons", "Son activé", "Son coupé", "Toute grande vie commence <em>avant l’aube.</em>", "Les enfants sont faits pour <em>jouer,</em> s’émerveiller et grandir.", "Élevez un enfant <em>capable.</em>", "Commencer leur parcours", "Notre histoire", "Pourquoi FutureForge", "L’éducation doit préparer l’enfant à la <em>vie,</em> pas seulement aux examens.", "Vision", "Pratique", "Voix", "Croissance", "Cuisine", "Jardinage", "Affaires du monde", "Politique", "Communication", "Vie autonome", "Des premiers pas à l’âge adulte, <em>année après année.</em>", "Découvrez ce qui les <em>attire.</em>", "Bon à <em>savoir.</em>", "Pas seulement quoi penser. <em>Comment le dire.</em>", "Écrivez la première <em>lettre.</em>", "Cher FutureForge,", "Créer le profil", "Et si nous élevions quelque chose de <em>grand</em> ?", "Commencer leur parcours"], "de": ["Start", "Warum wir", "Fähigkeiten", "Reise", "Beginnen", "Sprechen wir", "Ton an", "Ton aus", "Jedes große Leben beginnt <em>vor der Dämmerung.</em>", "Kinder sind zum <em>Spielen,</em> Staunen und Wachsen gemacht.", "Erziehe ein <em>fähiges</em> Kind.", "Ihre Reise beginnen", "Unsere Geschichte", "Warum FutureForge", "Bildung soll Kinder aufs <em>Leben</em> vorbereiten, nicht nur auf Prüfungen.", "Vision", "Praxis", "Stimme", "Wachstum", "Kochen", "Gärtnern", "Weltgeschehen", "Politik", "Kommunikation", "Selbstständiges Leben", "Von den ersten Schritten bis zum Erwachsenwerden, <em>Jahr für Jahr.</em>", "Finde heraus, was sie <em>anzieht.</em>", "Gut zu <em>wissen.</em>", "Nicht nur was man denkt. <em>Sondern wie man es sagt.</em>", "Schreibe den ersten <em>Brief.</em>", "Liebes FutureForge,", "Profil erstellen", "Sollen wir etwas <em>Großes</em> aufziehen?", "Ihre Reise beginnen"], "pt": ["Início", "Por quê", "Habilidades", "Jornada", "Começar", "Fale conosco", "Som ligado", "Som desligado", "Toda grande vida começa <em>antes do amanhecer.</em>", "As crianças nasceram para <em>brincar,</em> se maravilhar e crescer.", "Eduque uma criança <em>capaz.</em>", "Começar a jornada", "Nossa história", "Por que FutureForge", "A educação deve preparar a criança para a <em>vida,</em> não só para provas.", "Visão", "Prática", "Voz", "Crescimento", "Culinária", "Jardinagem", "Assuntos mundiais", "Política", "Comunicação", "Vida independente", "Dos primeiros passos à juventude, <em>ano a ano.</em>", "Descubra o que as <em>atrai.</em>", "Bom <em>saber.</em>", "Não só o que pensar. <em>Como dizer.</em>", "Escreva a primeira <em>carta.</em>", "Querido FutureForge,", "Criar perfil", "Vamos criar algo <em>grande?</em>", "Começar a jornada"], "ru": ["Главная", "Почему мы", "Навыки", "Путь", "Начать", "Связаться", "Звук вкл.", "Звук выкл.", "Каждая большая жизнь начинается <em>до рассвета.</em>", "Дети созданы, чтобы <em>играть,</em> удивляться и расти.", "Воспитайте <em>способного</em> ребёнка.", "Начать их путь", "Наша история", "Почему FutureForge", "Образование должно готовить ребёнка к <em>жизни,</em> а не только к экзаменам.", "Видение", "Практика", "Голос", "Рост", "Кулинария", "Садоводство", "Мировые события", "Политика", "Общение", "Самостоятельная жизнь", "От первых шагов до взросления, <em>год за годом.</em>", "Узнайте, что их <em>привлекает.</em>", "Полезно <em>знать.</em>", "Не только что думать. <em>А как сказать.</em>", "Напишите первое <em>письмо.</em>", "Дорогой FutureForge,", "Создать профиль", "Вырастим что-то <em>великое?</em>", "Начать их путь"], "tr": ["Ana sayfa", "Neden biz", "Beceriler", "Yolculuk", "Başla", "Konuşalım", "Ses açık", "Ses kapalı", "Her büyük hayat <em>şafaktan önce</em> başlar.", "Çocuklar <em>oynamak,</em> merak etmek ve büyümek için var.", "<em>Yetkin</em> bir çocuk yetiştirin.", "Yolculuklarına başla", "Hikâyemiz", "Neden FutureForge", "Eğitim çocuğu yalnızca sınavlara değil, <em>hayata</em> hazırlamalı.", "Vizyon", "Pratik", "Ses", "Gelişim", "Yemek", "Bahçecilik", "Dünya gündemi", "Siyaset", "İletişim", "Bağımsız yaşam", "İlk adımlardan gençliğe, <em>yıl yıl.</em>", "Onları neyin <em>çektiğini</em> keşfet.", "Bilmekte <em>fayda var.</em>", "Sadece ne düşüneceğin değil. <em>Nasıl söyleyeceğin.</em>", "İlk <em>mektubu</em> yaz.", "Sevgili FutureForge,", "Profil oluştur", "Birlikte <em>harika</em> bir şey yetiştirelim mi?", "Yolculuklarına başla"], "zh": ["首页", "为什么选择我们", "技能", "旅程", "开始", "联系我们", "开启声音", "关闭声音", "每一段伟大的人生，都始于<em>黎明之前。</em>", "孩子生来就该<em>玩耍、</em>好奇、成长。", "培养一个<em>有能力</em>的孩子。", "开启他们的旅程", "我们的故事", "为什么选择 FutureForge", "教育应让孩子为<em>生活</em>做好准备，而不只是为了考试。", "愿景", "实践", "表达", "成长", "烹饪", "园艺", "世界大事", "政治", "沟通", "独立生活", "从第一步到青年，<em>一年又一年。</em>", "发现他们<em>热爱</em>什么。", "你<em>可能想知道。</em>", "不只是想什么，<em>更是怎么说。</em>", "写下第一封<em>信。</em>", "亲爱的 FutureForge：", "创建档案", "一起培养些<em>了不起</em>的东西吧？", "开启他们的旅程"], "id": ["Beranda", "Mengapa kami", "Keterampilan", "Perjalanan", "Mulai", "Hubungi kami", "Suara nyala", "Suara mati", "Setiap hidup besar dimulai <em>sebelum fajar.</em>", "Anak-anak diciptakan untuk <em>bermain,</em> penasaran, dan tumbuh.", "Besarkan anak yang <em>cakap.</em>", "Mulai perjalanan mereka", "Cerita kami", "Mengapa FutureForge", "Pendidikan harus menyiapkan anak untuk <em>hidup,</em> bukan hanya ujian.", "Visi", "Praktis", "Suara", "Pertumbuhan", "Memasak", "Berkebun", "Urusan dunia", "Politik", "Komunikasi", "Hidup mandiri", "Dari langkah pertama hingga dewasa muda, <em>tahun demi tahun.</em>", "Temukan apa yang <em>menarik</em> mereka.", "Baik untuk <em>diketahui.</em>", "Bukan hanya apa yang dipikirkan. <em>Tapi cara menyampaikannya.</em>", "Tulis <em>surat</em> pertama.", "Yth. FutureForge,", "Buat profil", "Mari membesarkan sesuatu yang <em>hebat?</em>", "Mulai perjalanan mereka"], "fa": ["خانه", "چرا ما", "مهارت‌ها", "سفر", "شروع کنید", "گفتگو", "صدا روشن", "صدا خاموش", "هر زندگی بزرگ <em>پیش از سپیده‌دم</em> آغاز می‌شود.", "کودکان برای <em>بازی،</em> شگفتی و رشد ساخته شده‌اند.", "کودکی <em>توانمند</em> پرورش دهید.", "سفرشان را آغاز کنید", "داستان ما", "چرا فیوچرفورج", "آموزش باید کودک را برای <em>زندگی</em> آماده کند، نه فقط برای امتحان.", "دیدگاه", "عملی", "صدا", "رشد", "آشپزی", "باغبانی", "امور جهانی", "سیاست", "ارتباط", "زندگی مستقل", "از نخستین گام تا جوانی، <em>سال به سال.</em>", "کشف کنید به چه <em>علاقه‌مندند.</em>", "دانستنی‌ها", "فقط چه فکر کردن نه. <em>بلکه چگونه گفتن.</em>", "نخستین <em>نامه</em> را بنویسید.", "فیوچرفورج عزیز،", "ساخت پروفایل", "بیایید چیزی <em>بزرگ</em> بسازیم؟", "سفرشان را آغاز کنید"], "pa": ["گھر", "اسیں کیوں", "ہنر", "سفر", "شروع کرو", "گل کرو", "آواز چلاؤ", "آواز بند", "ہر وڈی زندگی <em>پھٹ پھٹن توں پہلاں</em> شروع ہوندی اے۔", "بچے <em>کھیڈن،</em> حیران ہون تے ودھن لئی بنے نیں۔", "اک <em>لائق</em> بچہ پالو۔", "اوہناں دا سفر شروع کرو", "ساڈی کہانی", "فیوچر فورج کیوں", "تعلیم بچے نوں صرف امتحاناں لئی نئیں، <em>زندگی</em> لئی تیار کرے۔", "نظر", "عملی", "آواز", "ودھ پھُل", "روٹی ٹکر پکانا", "باغبانی", "دنیا دے معاملے", "سیاست", "گل بات", "آپنے پیراں تے زندگی", "پہلے قدم توں جوانی تک، <em>سال بہ سال۔</em>", "ویکھو اوہ کس پاسے <em>کھچے</em> نیں۔", "جانن <em>والیاں گلاں۔</em>", "صرف کیہ سوچنا نئیں۔ <em>کیویں آکھنا اے۔</em>", "پہلی <em>چٹھی</em> لکھو۔", "پیارے فیوچر فورج،", "پروفائل بناؤ", "آؤ کجھ <em>وڈا</em> بنائیے؟", "اوہناں دا سفر شروع کرو"]};let LC='en';const Tt=i=>(TR2[LC]&&TR2[LC][i])||TR2.en[i];
+const SK=[['Cooking','#F2A650','Food, safety and kitchen confidence, from washing vegetables to planning a family dinner.',['Knife safety','Meal planning','Budgeting']],['Gardening','#A9C79A','Grow food, track it and understand how farming and the environment connect.',['Seeds','Soil','Observation']],['World affairs','#D98C6A','Age-appropriate news, economics and global awareness that grows with the child.',['Maps','Current events','Economics']],['Politics','#C9A27E','How societies and governments work, explored with many viewpoints and no preaching.',['Systems','Debate','Fact-checking']],['Communication','#E8C07A','Speaking, listening and thoughtful table talk, practised until it feels natural.',['Public speaking','Debate','Listening']],['Independent living','#B88A5A','Money, time and household skills so a young adult can run their own day.',['Money','Time','Home care']]];
+const renderSK=()=>$('#sks').innerHTML=SK.map((k,i)=>'<div class="s" style="--c:'+k[1]+'"><div class="ring"></div><img class="sim" alt="'+Tt(19+i)+'" src="'+IMG[SLUG[i]]+'" loading="lazy"><div class="num">0'+(i+1)+'</div><h2>'+Tt(19+i)+'</h2><p>'+k[2]+'</p><div class="tg">'+k[3].map(t=>'<span>'+t+'</span>').join('')+'</div><a class="btn nb" href="#letter">'+Tt(19+i)+' →</a></div>').join('');renderSK();
+const secs=$$('[data-bg]'),ids=['hero','why','skills','journey','letter'],links=$$('#links a'),nav=$('#nav'),tw=$('#tw'),sk=$$('.s'),pin=$('#skills');
+let lastY=scrollY,bx=-120,by=innerHeight*.3,px=bx,py=by,vel=0,hist=[],mX=-999,mY=-999,cx=-99,cy=-99,tx0=-99,ty0=-99;
+function scene(){
+ const y=scrollY,mxs=document.documentElement.scrollHeight-innerHeight;$('#bar').style.transform='scaleX('+(y/mxs)+')';
+ nav.classList.toggle('hide',y>lastY&&y>200);$('#top').classList.toggle('on',y>900);
+ const mid=y+innerHeight*.5;let i=0;secs.forEach((e,k)=>{if(e.offsetTop<=mid)i=k});
+ const e=secs[i],nx=secs[i+1]||e,t=cl((mid-e.offsetTop)/e.offsetHeight),f=cl((t-.7)/.3);
+ document.body.style.backgroundColor=mx(e.dataset.bg,nx.dataset.bg,f*f*(3-2*f));
+ let a=0;ids.forEach((d,k)=>{if($('#'+d).getBoundingClientRect().top<innerHeight*.4)a=k});links.forEach((l,k)=>l.classList.toggle('on',k==a));
+ const r=pin.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight)),n=Math.min(5,Math.floor(p*6));
+ $$('.s').forEach((d,k)=>d.classList.toggle('on',k==n&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5));$('#pn2').textContent='0'+(n+1);$('#pf').style.transform='scaleY('+((n+1)/6)+')';
+ const q=tw.getBoundingClientRect();tw.style.setProperty('--g',cl((innerHeight*.6-q.top)/q.height));
+ $$('.ti').forEach(d=>d.classList.toggle('on',d.getBoundingClientRect().top<innerHeight*.65));
+ vel+=(Math.abs(y-lastY)-vel)*.3;lastY=y;
+}
+addEventListener('scroll',()=>requestAnimationFrame(scene),{passive:true});scene();
+/* neon bird */
+const bd=$('#bird'),tp=$('#tp');
+function fly(){
+ const W=innerWidth,H=innerHeight,s=scrollY/Math.max(1,document.documentElement.scrollHeight-H);
+ const tx=W*(.5+.34*Math.sin(s*26)),ty=H*(.3+.28*Math.sin(s*11+1)+.08*Math.sin(s*37));
+ bx+=(tx-bx)*.045;by+=(ty-by)*.045;
+ const dir=bx>=px?1:-1,tilt=cl((by-py)*4,-28,28),near=Math.hypot(mX-bx,mY-by)<140?14:0;
+ bd.style.transform='translate('+(bx-31)+'px,'+(by-23)+'px) scaleX('+dir+') rotate('+(dir*tilt-near)+'deg)';
+ {const d=cl(1.1-vel/60,.28,1.1);if(Math.abs(d-(window._d||0))>.06){window._d=d;$$('#bird animate').forEach(n=>n.setAttribute('dur',d+'s'))}}
+ px=bx;py=by;hist.push(bx+','+by);if(hist.length>26)hist.shift();tp.setAttribute('points',hist.join(' '));
+ cx+=(mX-cx)*.2;cy+=(mY-cy)*.2;$('#cur').style.transform='translate('+cx+'px,'+cy+'px)';
+ vel*=.96;requestAnimationFrame(fly)}
+if(!RM2)fly();
+addEventListener('pointermove',e=>{mX=e.clientX;mY=e.clientY;$('#cur').classList.toggle('big',!!e.target.closest('a,button,.cd'))});
+/* card tilt, counters, menu, top */
+$$('.cd').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+x*14+'deg) rotateX('+-y*14+'deg)'});c.addEventListener('pointerleave',()=>c.style.transform='')});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,N=+el.dataset.n,t0=performance.now();(function u(t){const k=cl((t-t0)/1400);el.textContent=Math.round(N*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(u)})(t0)}),{threshold:.6});
+$$('[data-n]').forEach(e=>co.observe(e));
+$('#mb').onclick=()=>{const o=$('#ov').classList.toggle('open');$('#mb').setAttribute('aria-expanded',o)};$$('#ov a').forEach(a=>a.onclick=()=>{$('#ov').classList.remove('open');$('#mb').setAttribute('aria-expanded',false)});
+$('#top').onclick=()=>scrollTo({top:0});
+
+const TR=[['Mechanical','How things move: gears, levers, motors and repairs.',[90,60,50],'Rebuild a bicycle brake'],['Technology','Code, electronics and the safe, smart use of AI.',[40,95,60],'Build a plant-watering reminder'],['Research','Ask questions, test ideas and explain what you found.',[30,90,50],'Run a fair test on plant growth'],['Agriculture','Soil, seasons and growing real food.',[85,55,40],'Plan and harvest a salad bed'],['Creative','Art, film, music and making things that are yours.',[50,40,95],'Make a stop-motion seed film'],['Entrepreneurship','Spot a need, make a plan, serve a customer.',[55,70,75],'Sell herbs to neighbours']];
+const tl2=$('#tl2'),tpn=$('#tpn');
+TR.forEach((t,i)=>{const l=document.createElement('li'),b=document.createElement('button');b.textContent=t[0];b.onclick=b.onmouseenter=()=>pk(i);l.appendChild(b);tl2.appendChild(l)});
+function pk(i){const t=TR[i];[...tl2.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
+ tpn.innerHTML='<h3>'+t[0]+'</h3><p>'+t[1]+'</p>'+['Hands-on','Logic','Creativity'].map((n,k)=>'<div class="br"><span>'+n+'<b>'+t[2][k]+'%</b></span><i><u data-w="'+t[2][k]+'"></u></i></div>').join('')+'<div class="pj"><b>First project</b>'+t[3]+'</div>';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>tpn.querySelectorAll('u').forEach(u=>u.style.width=u.dataset.w+'%')))}
+pk(0);
+/* soft music (synthesised) */
+let ac,mg,on=false;
+function boot(){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1200;
+ const n=ac.sampleRate*3,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/n,3)}
+ const cv=ac.createConvolver();cv.buffer=ir;const w=ac.createGain();w.gain.value=.7;mg.connect(lp);lp.connect(ac.destination);lp.connect(cv);cv.connect(w);w.connect(ac.destination);
+ const ch=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];let c=0;
+ const note=(f,t,d,v,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.1)};
+ const bar=()=>{if(!on)return;const t=ac.currentTime+.05,h=ch[c++%4];h.forEach(f=>{note(f/2,t,9,.06,'sine');note(f/2*1.003,t,9,.04,'triangle')});[0,1,2,3,2,1].forEach((k,i)=>note(h[k]*2,t+i*1.3,3.2,.04,'sine'))};
+ bar();setInterval(bar,8000)}
+$('#snd').onclick=function(){on=!on;if(!ac)boot();ac.resume();mg.gain.setTargetAtTime(on?.9:0,ac.currentTime,1.2);this.textContent=Tt(on?7:6);this.setAttribute('aria-pressed',on)};
+
+
+/* AI (Claude via the page runtime; falls back to preview rules when unavailable) */
+let SMP=null;
+(async()=>{try{if(window.claude&&claude.use)SMP=await claude.use('sample')}catch(e){}if(SMP)$('#gbtn').hidden=false})();
+async function aiPlan(n,a,ints){
+ if(!SMP)return;const rs=$('#rs'),pl=$('#plan'),old=rs.textContent;rs.textContent='Personalising with AI…';pl.style.opacity=.4;
+ try{const j=await SMP.json('You are the planning engine of FutureForge, a homeschooling platform. Create a personalised first-month roadmap for one child. Child name: '+n+'. Age: '+a+'. Interests: '+ints.join(', ')+'. Write ALL text values in '+LG[LC]+' (language code '+LC+'). Rules: age-appropriate, safe with adult supervision where needed, mostly offline activities, no medical or legal advice, neutral on politics. If the child is under 8, every activity must be parent-led, play-based and safe for that age (for example washing fruit, not cutting). Cover the core skills (cooking, gardening, world affairs, communication, independent living) and the interest tracks. Return ONLY JSON: {"summary":"two warm sentences for the parent","weeks":[{"theme":"short title","tasks":[{"area":"skill area","task":"one concrete activity, max 25 words"}]}],"watch":"one thing the parent should observe"} with exactly 4 weeks and 3 tasks per week.',{cache:false});
+  rs.textContent=j.summary;pl.textContent='';
+  j.weeks.forEach((w,i)=>{const d=document.createElement('div'),sm=document.createElement('small');sm.textContent='Week '+(i+1)+' · '+w.theme;d.appendChild(sm);
+   w.tasks.forEach(t=>{const p=document.createElement('div'),b=document.createElement('b');p.style.marginTop='8px';b.textContent=t.area+': ';p.append(b,document.createTextNode(t.task));d.appendChild(p)});pl.appendChild(d)});
+  const w=document.createElement('p');w.style.cssText='color:var(--mut);font-size:.9rem;margin:6px 0 0';w.textContent='Parent note: '+j.watch;pl.appendChild(w);
+  $('#nt').textContent='Generated by AI from the details you gave. Please review it before using it.';
+ }catch(e){rs.textContent=old}
+ pl.style.opacity=1}
+/* guide chat */
+{const gb=$('#gbtn'),gp=$('#gp'),gm=$('#gm'),gi=$('#gi');let hist=[],busy=false;
+ const add=(c,t)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;gm.appendChild(d);gm.scrollTop=gm.scrollHeight;return d};
+ gb.onclick=()=>{gp.hidden=!gp.hidden;if(!gp.hidden)gi.focus()};
+ $('#gf').onsubmit=async e=>{e.preventDefault();const q=gi.value.trim();if(!q||busy||!SMP)return;gi.value='';add('u',q);hist.push({role:'user',content:q});hist=hist.slice(-9);busy=true;const el=add('a','…');
+  const sys='You are the FutureForge Guide, a warm, concise assistant for parents using FutureForge, an AI-guided homeschooling platform with an age-by-age roadmap (ages 1 to 17), six core skills (cooking, gardening, world affairs, politics, communication, independent living) and interest tracks (mechanical, technology, research, agriculture, creative, entrepreneurship). Answer questions about homeschooling, activities and child development in under 120 words. Reply in the language the parent writes in (default '+LG[LC]+'). Suggest age-appropriate, safe, mostly offline activities. For legal requirements, medical or mental-health concerns, say you are not a substitute for a professional or the local education authority. Stay neutral on political topics.';
+  try{const r=await SMP([{role:'user',content:sys},{role:'assistant',content:'Understood.'},...hist],{cache:false,onText:({text})=>{el.textContent=text;gm.scrollTop=gm.scrollHeight}});hist.push({role:'assistant',content:r.text})}catch(err){el.textContent='Sorry, the guide is unavailable right now.';hist.pop()}busy=false}}
+/* language */
+function apply(l){LC=l;const h=document.documentElement;h.lang=l;h.dir=RT.includes(l)?'rtl':'ltr';
+ $$('[data-t]').forEach(e=>e.innerHTML=Tt(+e.dataset.t));$('#snd').textContent=Tt(on?7:6);renderSK();scene();try{localStorage.setItem('ff-lang',l)}catch(e){}}
+{const sel=$('#lang');Object.entries(LG).forEach(([c,n])=>sel.add(new Option(n,c)));
+ let l='en';try{l=localStorage.getItem('ff-lang')||''}catch(e){}if(!l){const b=(navigator.language||'en').slice(0,2).toLowerCase();l=LG[b]?b:'en'}
+ sel.value=l;sel.onchange=()=>apply(sel.value);apply(l)}
+</script>
+</body>
+</html>
